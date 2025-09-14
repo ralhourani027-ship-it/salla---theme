@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم الكتب - ثيم للمطالعة</title>
+    <style>
+        /* الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f3e9;
+            color: #3a3a3a;
+            line-height: 1.6;
+        }
+        
+        /* الترويسة */
+        header {
+            background: linear-gradient(to right, #8b6b61, #6d4c41);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        nav ul li {
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #ffd54f;
+        }
+        
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%236d4c41" opacity="0.1"/><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="none" stroke="%236d4c41" stroke-width="2"/></svg>');
+            background-size: cover;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            color: #5d4037;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #6d4c41;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #8b6b61;
+            transform: translateY(-3px);
+        }
+        
+        /* أقسام الكتب */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: #5d4037;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #8b6b61;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .book-img {
+            height: 200px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9e9e9e;
+        }
+        
+        .book-info {
+            padding: 1.5rem;
+        }
+        
+        .book-info h3 {
+            margin-bottom: 0.5rem;
+            color: #5d4037;
+        }
+        
+        .book-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* قسم الاقتباسات */
+        .quotes-section {
+            background: #e8e2d6;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #5d4037;
+        }
+        
+        .author {
+            margin-top: 1rem;
+            font-weight: 500;
+            color: #8b6b61;
+        }
+        
+        /* النموذج */
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* التذييل */
+        footer {
+            background: #5d4037;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        
+        /* responsive design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">📚 عالم الكتب</div>
+        <p>مدونة لعشاق القراءة والمطالعة</p>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">أقسام الكتب</a></li>
+                <li><a href="#">أفضل القراءات</a></li>
+                <li><a href="#">من نحن</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>اكتشف عالم الكتب بدون حدود</h2>
+            <p>مدونة متخصصة في مراجعات الكتب وتقديم recommendations للقرّاء، هنا تجد كل ما تحتاجه لتبدأ رحلتك في عالم القراءة.</p>
+            <a href="#" class="btn">استكشف الكتب</a>
+        </section>
+
+        <h2 class="section-title">أحدث الإضافات</h2>
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-img">صورة الكتاب</div>
+                <div class="book-info">
+                    <h3>العادات الذرية</h3>
+                    <p>جيمس كلير</p>
+                    <p>كتاب في تطوير الذات يشرح كيفية بناء عادات جيدة والتخلص من العادات السيئة.</p>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-img">صورة الكتاب</div>
+                <div class="book-info">
+                    <h3>الأب الغني والأب الفقير</h3>
+                    <p>روبرت كيوساكي</p>
+                    <p>كتاب في التربية المالية والاستثمار يناقض الأفكار التقليدية حول المال.</p>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-img">صورة الكتاب</div>
+                <div class="book-info">
+                    <h3>قوة التفكير الإيجابي</h3>
+                    <p>نورمان فينسنت بيل</p>
+                    <p>كتاب يساعد القارئ على تحسين حياته من خلال تغيير طريقة تفكيره.</p>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-img">صورة الكتاب</div>
+                <div class="book-info">
+                    <h3>الرجل الذي حير العالم</h3>
+                    <p>أحمد خالد توفيق</p>
+                    <p>رواية تشويق وغموض من تأليف العراب أحمد خالد توفيق.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="quotes-section">
+            <div class="quote">
+                "الكتاب هو هدية يمكنك فتحها مرارًا وتكرارًا."
+            </div>
+            <div class="author">- غاريسون كيلور</div>
+        </section>
+
+        <h2 class="section-title">أقسام الكتب</h2>
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-img">قسم الروايات</div>
+                <div class="book-info">
+                    <h3>الروايات</h3>
+                    <p>استكشف مجموعة من أفضل الروايات العربية والعالمية.</p>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-img">قسم العلوم</div>
+                <div class="book-info">
+                    <h3>العلوم</h3>
+                    <p>كتب علمية تناسب جميع المستويات والاهتمامات.</p>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-img">قسم التاريخ</div>
+                <div class="book-info">
+                    <h3>التاريخ</h3>
+                    <p>ارتحل عبر الزمن مع كتب التاريخ والحضارات.</p>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-img">قسم التنمية</div>
+                <div class="book-info">
+                    <h3>التنمية البشرية</h3>
+                    <p>طور مهاراتك وقدراتك مع كتب التنمية البشرية.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="form-section">
+            <h2 class="section-title">اقترح كتابًا</h2>
+            <form id="bookSuggestionForm">
+                <div class="form-group">
+                    <label for="name">اسمك</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookTitle">عنوان الكتاب</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">مؤلف الكتاب</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="suggestion">لماذا تقترح هذا الكتاب؟</label>
+                    <textarea id="suggestion" required></textarea>
+                </div>
+                <button type="submit" class="btn">إرسال الاقتراح</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>📚 عالم الكتب - ثيم للمطالعة والقراءة</p>
+        <div class="social-links">
+            <a href="#">📱</a>
+            <a href="#">💬</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+        </div>
+        <p>© 2023 جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        // نموذج الاقتراح
+        document.getElementById('bookSuggestionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('شكراً لك على اقتراحك! سنقوم بمراجعته قريباً.');
+            this.reset();
+        });
+
+        // تأثير التمرير السلس للروابط
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
